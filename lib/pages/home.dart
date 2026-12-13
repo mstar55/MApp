@@ -14,8 +14,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
   final mapController = MapController();
+  LatLng? _userLatLng;
 
   Future<void> _goToUser() async {
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -43,16 +43,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
     Position position = await Geolocator.getCurrentPosition();
     if (!mounted) return;
+    setState(() {
+      _userLatLng = LatLng(position.latitude, position.longitude);
+    });
     mapController.move(
-      LatLng(position.latitude, position.longitude),
+      _userLatLng!,
       18.0,
     );
-  }
-
-  void _decrementCounter() {
-    setState(() {
-      _counter--;
-    });
   }
 
   @override
@@ -62,22 +59,12 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Colors.grey[850],
         title: Text(widget.title),
         toolbarHeight: 50,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: Center(
-              child: Text(
-                '$_counter',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-            ),
-          ),
-        ],
       ),
       body: Stack(
         children: [
           MapView(
             controller: mapController,
+            mapUserPos: _userLatLng,
           ),
         ],
       ),
@@ -91,11 +78,6 @@ class _MyHomePageState extends State<MyHomePage> {
             child: const Icon(Icons.my_location),
           ),
           const SizedBox(height: 10),
-          FloatingActionButton(
-            onPressed: _decrementCounter,
-            tooltip: 'Decrement',
-            child: const Icon(Icons.remove),
-          ),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
