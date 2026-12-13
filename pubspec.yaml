@@ -35,6 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_map: ^8.2.2
+  maplibre_gl: 0.24.1
   latlong2: ^0.9.1
   url_launcher: ^6.3.2
   geodesy: ^0.10.2

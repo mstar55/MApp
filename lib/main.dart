@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'pages/home.dart';
@@ -21,7 +22,9 @@ Future<void> requestPermission() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await requestPermission();
+  if (!kIsWeb) {
+    await requestPermission();
+  }
   runApp(const MApp());
 }
 
@@ -32,7 +35,13 @@ class MApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Interactive MApp',
-      theme: ThemeData(colorScheme: const ColorScheme.dark()),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xff126bb1),
+          brightness: Brightness.light,
+        ),
+        useMaterial3: true,
+      ),
       home: const MyHomePage(title: 'Interactive MApp'),
     );
   }
