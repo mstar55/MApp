@@ -45,6 +45,10 @@ dependencies:
   http: ^1.5.0
   flutter_initicon: ^3.0.1
 
+dependency_overrides:
+  maplibre_gl_web:
+    path: third_party/maplibre_gl_web
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

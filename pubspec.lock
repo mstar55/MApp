@@ -401,12 +401,11 @@ packages:
     source: hosted
     version: "0.24.1"
   maplibre_gl_web:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: maplibre_gl_web
-      sha256: "969f3a61e51f404e5500e5085405496e1f2ecf4d1e63b2105402dd9a088a4f8b"
-      url: "https://pub.dev"
-    source: hosted
+      path: "third_party/maplibre_gl_web"
+      relative: true
+    source: path
     version: "0.24.1"
   matcher:
     dependency: transitive

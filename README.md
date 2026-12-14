@@ -5,7 +5,8 @@ Flutter campus map for mobile and web.
 ## Run on the web
 
 Install Flutter 3.35.6, then run `flutter pub get` and
-`flutter run -d chrome`. The browser asks for location permission when you
+`npm run app` (same as `flutter run -d chrome --web-port 8080`) to open
+the app at <http://localhost:8080>. The browser asks for location permission when you
 select the location button; the map also works without location access.
 
 ## Deploy to GitHub Pages
@@ -35,6 +36,53 @@ on your position when it is within the campus bounds. Walking routes are not
 available on the web map. Android keeps the existing map and routing.
 Android builds require JDK 21 and Android SDK Platform and Build-Tools 36
 because of the MapLibre dependency.
+
+### Adding a Blender building (web)
+
+The campus outline in `web/campus-models.json` is approximate and can be
+adjusted. The surrounding online map is shaded. Buildings without a custom
+model keep their ordinary map extrusions.
+
+1. In Blender, model one building with **1 Blender unit = 1 metre**, with the
+   ground-level origin at the middle of the building. Point Blender's +Y axis
+   north and +X east. Export as **glTF 2.0 > glTF Binary (.glb)** with **+Y Up**
+   enabled; keep textures embedded. Use modest polygon counts and texture sizes.
+   Tip: the fit tool (below) can download the old building as a `.glb`
+   template to import into Blender and model over.
+2. Save the `.glb` in `web/models/`.
+3. Place it with the **fit tool**, which finds the old building for you:
+
+   ```
+   npm run fit        # http://localhost:5174, saves into web/campus-models.json
+   npm run app        # http://localhost:8080, the real app
+   ```
+
+   In the tool, pick your model and click the building it replaces. A
+   translucent ghost of your model appears over the highlighted old building,
+   with a table of length, width, height, footprint overlap and direction
+   differences. Use **Auto-align**, the rotation slider and the shift boxes to
+   fit it, then **Save**. Reload the app to see it.
+4. Or write the entry by hand. Only a rough point inside the old building is
+   needed; the app finds that building and centres your model on it:
+
+   ```json
+   { "file": "models/library.glb", "near": [101.72785, 3.21733],
+     "rotationDegrees": 0, "offsetMeters": [0, 0] }
+   ```
+
+   Coordinates are `[longitude, latitude]`; `rotationDegrees` is clockwise and
+   `altitudeMeters` raises the model. The tool saves a fully resolved entry
+   (`origin` and `footprint` as well), which also works when the building's
+   tiles have not loaded yet. If a model fails to load or no building is found,
+   the original building remains.
+5. Commit the `.glb` and JSON changes for GitHub Pages; file paths are
+   relative to the deployed site. The first model requires a network
+   connection to load the pinned Three.js renderer.
+
+The fit tool is a local helper (`tools/model-fit/`, Node only, no install); it
+is not part of the deployed site.
+This affects the web map only. The local MapLibre web plugin under
+`third_party/` exposes the map to this renderer; its license is included there.
 
 The Chat tab is a local-only, single-user scratchpad. Messages are held in memory
 for the current app session, are not sent to anyone, and disappear when the app
