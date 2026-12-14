@@ -1,4 +1,4 @@
-name: campus_map
+name: testflutter
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -43,7 +43,6 @@ dependencies:
   flutter_map_location_marker: ^10.1.0
   flutter_map_marker_cluster: ^8.2.2
   http: ^1.5.0
-  flutter_initicon: ^3.0.1
 
 dev_dependencies:
   flutter_test:
